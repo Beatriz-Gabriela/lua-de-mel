@@ -42,7 +42,7 @@ body{background:var(--cream);color:var(--ink);letter-spacing:.005em}
 .hero h1{font-size:48px;letter-spacing:-.025em}
 .hero h1 em{color:#f08b72}
 .hero p{color:#d0d8df;font-size:13px}
-.countdown{border-color:#ffffff45;background:#ffffff0d;backdrop-filter:blur(4px)}
+.countdown{border-color:#ffffff45;backdrop-filter:blur(4px)}
 .countdown strong{color:#f08b72}
 .hero-sun{border-color:#ffffff20;box-shadow:0 0 0 30px #ffffff0a,0 0 0 60px #ffffff07}
 .tabs{
