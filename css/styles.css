@@ -1,219 +1,210 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
-:root{--navy:#123b43;--deep:#0d3037;--aqua:#75c9c2;--sand:#f4eddf;--cream:#fbfaf6;--coral:#e77d61;--ink:#20383a;--muted:#718180;--line:#e8e7df;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}.app-shell{max-width:1050px;margin:auto;padding:0 28px}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#f7d9a6;font-size:23px}.brand b{display:block;font-size:14px;letter-spacing:.04em}.brand small{display:block;font-size:9px;letter-spacing:.19em;color:var(--muted);margin-top:3px}.icon-button{border:1px solid var(--line);background:white;border-radius:50%;width:38px;height:38px;font-size:20px;color:var(--navy)}
-.hero{min-height:250px;border-radius:18px;background:linear-gradient(110deg,#123b43 0%,#1d5960 64%,#347d79 100%);color:#fff;padding:34px 42px;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center}.hero-copy,.countdown{position:relative;z-index:2}.eyebrow{font-size:9px;font-weight:700;letter-spacing:.18em;color:#a0aaa3}.hero .eyebrow{color:#a9d8d0}.hero h1{font:500 43px/1.08 'Playfair Display',serif;margin:13px 0}.hero h1 em{color:#f1c99a}.hero p{color:#c5d8d3;margin:0}.countdown{width:154px;height:154px;border:1px solid #75c9c277;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(rgba(8,35,43,.28),rgba(8,35,43,.48)),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85') center/cover}.countdown strong{font:500 52px 'Playfair Display',serif;color:#f2d2a7;line-height:1}.countdown span{font-size:10px;letter-spacing:.22em;margin:5px}.countdown small{font-size:9px;color:#c5d8d3}.hero-sun{position:absolute;width:280px;height:280px;border:1px solid #ffffff16;border-radius:50%;right:95px;top:-150px;box-shadow:0 0 0 30px #ffffff08,0 0 0 60px #ffffff06}
-.tabs{display:flex;gap:8px;margin:24px 0 28px;border-bottom:1px solid var(--line);overflow:auto}.tab{border:0;background:none;padding:12px 18px;color:var(--muted);font:600 12px 'DM Sans';white-space:nowrap;border-bottom:2px solid transparent;cursor:pointer}.tab.active{color:var(--navy);border-color:var(--coral)}.panel{display:none;min-height:390px}.panel.active{display:block}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 0 20px}.section-heading h2{font:500 27px 'Playfair Display',serif;color:var(--navy);margin:5px 0}.section-heading p{margin:5px 0 0}.pill{border-radius:30px;background:#e9f2ee;color:#35645f;padding:7px 11px;font-size:10px;white-space:nowrap}.destination-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.destination{min-height:154px;border-radius:13px;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}.destination:before{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff35;border-radius:50%;right:-45px;top:-55px;box-shadow:0 0 0 18px #ffffff0d,0 0 0 36px #ffffff09}.destination>*{position:relative}.destination span{font-size:9px;letter-spacing:.12em;opacity:.8}.destination h3{font:500 23px 'Playfair Display';margin:8px 0 3px}.destination p{font-size:11px;margin:0;opacity:.85}.d1{background:linear-gradient(135deg,#287b7b,#174e5b)}.d2{background:linear-gradient(135deg,#d58d64,#a85e4e)}.d3{background:linear-gradient(135deg,#678d83,#315e59)}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:17px 0}.quick-card{background:white;border:1px solid var(--line);border-radius:12px;text-align:left;padding:17px;display:grid;grid-template-columns:32px 1fr;align-items:center;cursor:pointer;color:var(--ink)}.quick-card>span{grid-row:span 2;font-size:22px;color:var(--coral)}.quick-card b{font-size:12px}.quick-card small{color:var(--muted);font-size:10px;margin-top:3px}.flight-strip{display:flex;align-items:center;gap:13px;padding:16px 18px;background:var(--sand);border-radius:12px;margin-bottom:30px}.flight-strip div{flex:1}.flight-strip b,.flight-strip small{display:block}.flight-strip b{font-size:11px}.flight-strip small{font-size:10px;color:var(--muted);margin-top:4px}.flight-icon{color:var(--navy);font-size:20px}
-.muted{color:var(--muted);font-size:12px}.filters{display:flex;gap:8px;overflow:auto;padding-bottom:8px;margin-bottom:15px}.filter{border:1px solid var(--line);border-radius:30px;background:white;padding:8px 13px;font-size:10px;color:var(--muted);white-space:nowrap;cursor:pointer}.filter.active{background:var(--navy);border-color:var(--navy);color:white}.suggestion-list,.saved-list,.transaction-list{display:grid;gap:9px}.suggestion,.saved-item,.transaction,.reservation-card{background:white;border:1px solid var(--line);border-radius:11px;padding:13px 15px;display:flex;align-items:center;gap:12px}.place-dot{width:35px;height:35px;border-radius:10px;background:#e7f2ee;color:#38716a;display:grid;place-items:center;font-size:16px;flex-shrink:0}.place-info{flex:1;min-width:0}.place-info b,.place-info small{display:block}.place-info b{font-size:12px}.place-info small{color:var(--muted);font-size:10px;margin-top:4px}.place-actions{display:flex;gap:7px;align-items:center}.map-link{color:#467c76;text-decoration:none;font-size:10px;white-space:nowrap}.add-button{border:0;border-radius:50%;width:30px;height:30px;background:#e7f2ee;color:var(--navy);font-size:19px;cursor:pointer}.add-button:disabled{opacity:.35;cursor:default}.list-heading{margin-top:30px}.empty-state{padding:23px;text-align:center;border:1px dashed #d7ddd5;border-radius:12px;color:var(--muted);font-size:11px}
-.money-hero{padding:22px;border-radius:14px;background:var(--navy);color:white}.money-hero>span{font-size:9px;letter-spacing:.16em;color:#b5d5ce}.money-hero strong{display:block;font:500 34px 'Playfair Display';margin:7px 0 15px}.progress{height:6px;background:#ffffff2b;border-radius:10px;overflow:hidden}.progress i{height:100%;width:0;display:block;background:#eab88f;border-radius:10px}.money-hero small{display:block;color:#c4d9d3;font-size:10px;margin-top:9px}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:13px 0}.metric-grid article{background:white;border:1px solid var(--line);border-radius:11px;padding:14px}.metric-grid small,.metric-grid b{display:block}.metric-grid small{font-size:10px;color:var(--muted)}.metric-grid b{font-size:16px;color:var(--navy);margin-top:8px}.reserve-note{display:flex;gap:12px;align-items:center;background:#fbf1e7;border:1px solid #f0dfcb;padding:13px;border-radius:10px;color:#805e43}.reserve-note>span{font-size:21px}.reserve-note b,.reserve-note small{display:block}.reserve-note b{font-size:11px}.reserve-note small{font-size:10px;margin-top:3px;color:#94785e}.entry-form{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;display:grid;gap:12px;margin:12px 0 17px}.entry-form h3{font:500 18px 'Playfair Display';color:var(--navy);margin:0}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:grid;gap:6px;color:#657674;font-size:10px}input,select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fdfdfb;color:var(--ink);font:12px 'DM Sans';min-width:0}.primary-button{background:var(--navy);color:white;border:0;border-radius:8px;padding:12px;font:600 11px 'DM Sans';cursor:pointer}.transaction{padding:11px 13px}.tx-symbol{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e8f3ed;color:#39776c}.tx-symbol.expense{background:#faece6;color:#b76650}.transaction .place-info b{font-size:11px}.transaction .amount{font-weight:700;font-size:12px;white-space:nowrap}.transaction .amount.expense{color:#b76650}.delete-button{border:0;background:none;color:#a0aaa3;cursor:pointer;font-size:17px}.footnote{font-size:10px;color:var(--muted);line-height:1.6;margin:15px 0 30px}
-.reservation-card{align-items:flex-start;margin-bottom:9px}.reservation-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#e9f2ee;color:#35645f;font-size:18px}.reservation-card>div{flex:1}.reservation-card b,.reservation-card small{display:block}.reservation-card b{font-size:12px}.reservation-card small,.reservation-card p{font-size:10px;color:var(--muted);margin:5px 0}.status{font-size:9px;padding:5px 8px;border-radius:20px;white-space:nowrap}.status.done{background:#e7f2e9;color:#47765b}.status.pending{background:#f7efe1;color:#9b7848}footer{text-align:center;padding:30px 0 25px;color:#899592;font-size:10px}footer span{color:var(--coral)}
-@media(max-width:650px){.app-shell{padding:0 16px}.topbar{height:64px}.hero{padding:25px 22px;min-height:210px}.hero h1{font-size:34px}.hero p{font-size:11px;max-width:190px;line-height:1.5}.countdown{width:112px;height:112px;flex-shrink:0}.countdown strong{font-size:40px}.countdown small{font-size:8px}.tabs{margin:17px 0 22px;gap:0}.tab{padding:12px 13px}.section-heading h2{font-size:24px}.destination-grid{grid-template-columns:1fr;gap:9px}.destination{min-height:112px;padding:16px}.destination h3{font-size:21px}.quick-grid{gap:9px}.quick-card{padding:13px 10px;grid-template-columns:26px 1fr}.quick-card b{font-size:10px}.quick-card small{font-size:9px}.flight-strip{display:grid;grid-template-columns:24px 1fr;gap:8px 10px}.flight-strip div{min-width:0}.metric-grid{grid-template-columns:1fr 1fr}.metric-grid b{font-size:15px}.money-hero strong{font-size:30px}.form-row{grid-template-columns:1fr 1fr;gap:8px}.suggestion,.saved-item{padding:10px}.map-link{font-size:9px}.place-actions{gap:5px}.reservation-card{padding:12px}.status{font-size:8px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
 
-.edit-plan-button{border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted);padding:8px 10px;font:600 10px 'DM Sans';cursor:pointer;white-space:nowrap}
-.edit-plan-form{width:100%;display:grid;gap:9px}.edit-plan-form label{display:grid;gap:5px;color:var(--muted);font-size:10px}.edit-plan-form input{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:12px 'DM Sans'}.edit-plan-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.planned-item:has(.edit-plan-form){display:block}
-
-
-/* LUA · identidade visual terracota + azul */
 :root{
-  --navy:#172236;
-  --deep:#101a2b;
-  --aqua:#8fa9b0;
-  --sand:#f3e9e3;
-  --cream:#f8f7f5;
-  --coral:#e35336;
-  --ink:#263449;
-  --muted:#7d8794;
-  --line:#e7e4e1;
-  --white:#fff;
+  --navy:#264453;--deep:#03172a;--coral:#e35336;--ink:#03172a;
+  --muted:#667780;--line:#e3e8eb;--surface:#fff;--canvas:#f5f7f7;
+  --soft-coral:#fbefec;--soft-blue:#edf2f4;--radius:20px;
+  --shadow:0 8px 28px rgba(3,23,42,.055);
 }
-body{background:var(--cream);color:var(--ink);letter-spacing:.005em}
-.app-shell{max-width:1120px;padding:0 32px}
-.topbar{height:82px}
-.brand{color:var(--navy);gap:12px}
-.brand-mark{background:var(--coral);color:white;width:40px;height:40px;box-shadow:0 5px 14px #e353362c}
-.brand b{font-size:15px;letter-spacing:.015em}
-.brand small{color:#8a929c;letter-spacing:.16em}
-.icon-button{color:var(--navy);box-shadow:0 3px 12px #1722360c}
-.hero{
-  min-height:280px;padding:42px 48px;border-radius:24px;
-  background:radial-gradient(circle at 82% 18%,#496477 0,transparent 34%),linear-gradient(115deg,#172236 0%,#264453 100%);
-  box-shadow:0 16px 38px #17223620
-}
-.hero .eyebrow{color:#e8a18f}
-.hero h1{font-size:48px;letter-spacing:-.025em}
-.hero h1 em{color:#f08b72}
-.hero p{color:#d0d8df;font-size:13px}
-.countdown{border-color:#ffffff45;backdrop-filter:blur(4px)}
-.countdown strong{color:#f08b72}
-.hero-sun{border-color:#ffffff20;box-shadow:0 0 0 30px #ffffff0a,0 0 0 60px #ffffff07}
-.tabs{
-  display:flex;gap:7px;width:max-content;max-width:100%;padding:6px;margin:25px 0 34px;
-  border:1px solid var(--line);border-radius:15px;background:#fff;overflow-x:auto;
-  box-shadow:0 4px 16px #17223608
-}
-.tab{border:0;border-radius:10px;padding:11px 19px;color:#788392;transition:background .2s,color .2s}
-.tab.active{background:var(--navy);color:#fff;border:0}
-.panel{min-height:420px}
-.section-heading{margin-bottom:22px}
-.section-heading h2{font-size:30px;letter-spacing:-.02em;color:var(--navy)}
-.eyebrow{color:#9299a2}
-.pill{background:#f7e9e4;color:#b94c36;font-weight:700}
-.destination-grid{gap:16px}
-.destination{min-height:170px;border-radius:18px;padding:22px;box-shadow:0 8px 22px #17223612}
-.destination h3{font-size:25px}
-.d1{background:linear-gradient(135deg,#264453,#172236)}
-.d2{background:linear-gradient(135deg,#ed8a70,#c74d38)}
-.d3{background:linear-gradient(135deg,#547482,#304e5c)}
-.quick-grid{gap:16px;margin:20px 0}
-.quick-card{
-  border:1px solid var(--line);border-radius:16px;padding:20px;
-  box-shadow:0 5px 18px #17223608;transition:transform .18s,box-shadow .18s
-}
-.quick-card:hover{transform:translateY(-2px);box-shadow:0 9px 22px #17223612}
-.quick-card>span{color:var(--coral)}
-.flight-strip{background:#f1eeeb;border:1px solid #e9e2dd;border-radius:16px;padding:18px 20px}
-.flight-icon{color:var(--coral)}
-.filter{padding:9px 15px;border-radius:11px;background:#fff}
-.filter.active{background:var(--navy);border-color:var(--navy)}
-.suggestion,.saved-item,.transaction,.reservation-card,.planned-item{
-  border:1px solid var(--line);border-radius:15px;padding:15px 17px;
-  box-shadow:0 3px 12px #17223606
-}
-.place-dot{background:#f8e9e4;color:var(--coral);border-radius:12px}
-.add-button{background:#f8e9e4;color:var(--coral)}
-.map-link{color:#34596b;font-weight:600}
-.money-hero{
-  padding:27px 28px;border-radius:19px;
-  background:radial-gradient(circle at 90% 0%,#496477 0,transparent 38%),linear-gradient(115deg,#172236,#264453);
-  box-shadow:0 10px 26px #17223618
-}
-.money-hero>span{color:#e8a18f}
-.money-hero strong{font-size:38px}
-.progress i{background:var(--coral)}
-.metric-grid{gap:12px;margin:15px 0}
-.metric-grid article{border-radius:15px;padding:16px;box-shadow:0 3px 12px #17223606}
-.metric-grid b{color:var(--navy)}
-.reserve-note{background:#f8eee9;border-color:#f0d9d0;color:#8f4b3b;border-radius:14px}
-.reserve-note small{color:#986c60}
-.entry-form{border-radius:16px;padding:20px;box-shadow:0 4px 16px #17223608}
-.entry-form h3{font-size:20px}
-input,select{border-radius:10px;background:#fcfbfa}
-input:focus,select:focus{outline:2px solid #e3533633;border-color:var(--coral)}
-.primary-button{background:var(--coral);border-radius:10px;padding:13px 16px;transition:filter .2s}
-.primary-button:hover{filter:brightness(.94)}
-.reservation-icon{background:#f8e9e4;color:var(--coral);border-radius:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.5 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app-shell{max-width:1180px;margin:0 auto;padding:0 34px}
+.topbar{height:82px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--deep)}
+.brand-mark{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:var(--deep);color:#fff;font-size:26px;box-shadow:0 6px 16px #03172a22}
+.brand b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.brand small{display:block;margin-top:4px;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.2em}
+.icon-button{width:40px;height:40px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);font-size:20px;box-shadow:var(--shadow)}
+
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:310px;padding:42px 48px;border-radius:28px;display:flex;align-items:center;justify-content:space-between;gap:24px;color:#fff;background:linear-gradient(90deg,rgba(3,23,42,.88),rgba(3,23,42,.35)),url('https://www.civitatis.com/blog/wp-content/uploads/2025/05/shutterstock_2570853073-1280x799.jpg') center 52%/cover no-repeat;box-shadow:0 18px 42px rgba(3,23,42,.16)}
+.hero-copy,.countdown{position:relative;z-index:1}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;color:#8997a0}
+.hero .eyebrow{color:#f5b09e}
+.hero h1{margin:13px 0 12px;font:600 clamp(38px,5vw,56px)/1.04 'Playfair Display',serif;letter-spacing:-.035em}
+.hero h1 em{color:#ff987e;font-style:normal}
+.hero p{max-width:360px;margin:0;color:#e1e8eb;font-size:14px}
+.countdown{width:168px;height:168px;flex:0 0 168px;border:1px solid #ffffff75;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(3,23,42,.45),rgba(3,23,42,.62)),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85') center/cover;box-shadow:0 12px 35px #03172a44}
+.countdown strong{font:600 54px/1 'Playfair Display',serif;color:#ff987e}
+.countdown span{margin:6px 0 2px;font-size:10px;font-weight:800;letter-spacing:.2em}
+.countdown small{font-size:10px;color:#e1e8eb}
+.hero-sun{display:none}
+
+.tabs{position:sticky;top:10px;z-index:10;display:flex;gap:5px;width:max-content;max-width:100%;margin:24px 0 30px;padding:6px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 5px 20px rgba(3,23,42,.06);overflow:auto}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 19px;border:0;border-radius:11px;background:transparent;color:#71818a;font-size:12px;font-weight:700;white-space:nowrap;transition:background .2s,color .2s}
+.tab:before{font-size:15px;line-height:1}
+.tab[data-tab="home"]:before{content:"⌂"}
+.tab[data-tab="itinerary"]:before{content:"⌖"}
+.tab[data-tab="finance"]:before{content:"↗"}
+.tab[data-tab="reservations"]:before{content:"▣"}
+.tab.active{background:var(--navy);color:#fff}
+.panel{display:none;min-height:420px}
+.panel.active{display:block;animation:panel-in .22s ease}
+@keyframes panel-in{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:4px 0 22px}
+.section-heading h2{margin:5px 0 0;color:var(--deep);font:600 30px/1.15 'Playfair Display',serif;letter-spacing:-.025em}
+.section-heading p{margin:7px 0 0}
+.pill{display:inline-flex;align-items:center;border-radius:30px;padding:7px 12px;background:var(--soft-coral);color:#b94b35;font-size:10px;font-weight:800;white-space:nowrap}
+.muted{color:var(--muted);font-size:12px}
+
+.destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.destination{position:relative;isolation:isolate;overflow:hidden;min-height:185px;padding:22px;border-radius:20px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background-size:cover!important;background-position:center!important;box-shadow:var(--shadow)}
+.destination:before{display:none}
+.destination:after{position:absolute;inset:0;z-index:-1;content:"";background:linear-gradient(0deg,rgba(3,23,42,.88),rgba(3,23,42,.04) 85%)}
+.destination>*{position:relative;z-index:1;text-shadow:0 1px 8px #03172a80}
+.destination span{font-size:9px;font-weight:800;letter-spacing:.13em;opacity:.9}
+.destination h3{margin:8px 0 3px;font:600 25px/1.1 'Playfair Display',serif}
+.destination p{margin:0;font-size:11px;font-weight:600;opacity:.92}
+.destination.d1{background-image:url('https://skylineplane.com.br/wp-content/uploads/2022/03/maceio-praia-de-Pajucara.jpg')!important}
+.destination.d2{background-image:url('https://beachsearcher.com/images/beaches/76202225/BR202225.jpg')!important}
+.destination.d3{background-image:url('https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--bf08d7fe-b7f8-4132-b29e-42c4f8b1d8e7/ncl-brazil-cruise-boa-voyage-beach.jpg?preferwebp=true&quality=85')!important}
+
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.quick-card{min-height:82px;padding:17px 19px;display:grid;grid-template-columns:40px 1fr;align-content:center;align-items:center;text-align:left;border:1px solid var(--line);border-radius:17px;background:#fff;color:var(--ink);box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.quick-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px #03172a10}
+.quick-card>span{grid-row:span 2;width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:var(--soft-coral);color:var(--coral);font-size:19px}
+.quick-card b{font-size:12px;font-weight:800}
+.quick-card small{margin-top:3px;color:var(--muted);font-size:10px}
+.flight-strip{display:grid;grid-template-columns:28px 1fr 28px 1fr;align-items:center;gap:10px;padding:17px 19px;margin:18px 0 30px;border:1px solid var(--line);border-radius:17px;background:#fff}
+.flight-strip div{min-width:0}
+.flight-strip b,.flight-strip small{display:block}
+.flight-strip b{font-size:11px;font-weight:800}
+.flight-strip small{margin-top:4px;color:var(--muted);font-size:10px}
+.flight-icon{color:var(--coral);font-size:19px}
+
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 10px;margin-bottom:14px}
+.filter{padding:9px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#71818a;font-size:10px;font-weight:700;white-space:nowrap}
+.filter.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.suggestion-list,.saved-list,.transaction-list{display:grid;gap:10px}
+.suggestion,.saved-item,.transaction,.reservation-card,.planned-item{display:flex;align-items:center;gap:13px;padding:15px 17px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 4px 16px rgba(3,23,42,.035)}
+.place-dot{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:13px;background:var(--soft-coral);color:var(--coral);font-size:15px;font-weight:800}
+.place-info{flex:1;min-width:0}
+.place-info b,.place-info small{display:block}
+.place-info b{font-size:12px;font-weight:800}
+.place-info small{margin-top:4px;color:var(--muted);font-size:10px;line-height:1.45}
+.place-actions{display:flex;align-items:center;gap:8px}
+.map-link{color:var(--navy);font-size:10px;font-weight:800;text-decoration:none;white-space:nowrap}
+.map-link:hover{color:var(--coral)}
+.add-button{width:32px;height:32px;border:0;border-radius:11px;background:var(--soft-coral);color:var(--coral);font-size:19px}
+.add-button:disabled{opacity:.45;cursor:default}
+.list-heading{margin-top:32px}
+.empty-state{padding:25px;text-align:center;border:1px dashed #d5dfe2;border-radius:16px;background:#fff;color:var(--muted);font-size:11px}
+.delete-button{border:0;background:transparent;color:#9ba6ac;font-size:19px;line-height:1}
+.delete-button:hover{color:var(--coral)}
+
+.money-hero{padding:27px 29px;border-radius:21px;color:#fff;background:radial-gradient(circle at 90% 0%,#496477 0,transparent 38%),linear-gradient(115deg,var(--deep),var(--navy));box-shadow:0 12px 28px rgba(3,23,42,.13)}
+.money-hero>span{color:#f2a28e;font-size:9px;font-weight:800;letter-spacing:.15em}
+.money-hero strong{display:block;margin:7px 0 15px;font:600 38px 'Playfair Display',serif}
+.progress{height:7px;overflow:hidden;border-radius:10px;background:#ffffff30}
+.progress i{display:block;height:100%;width:0;border-radius:10px;background:var(--coral)}
+.money-hero small{display:block;margin-top:9px;color:#d6e0e4;font-size:10px}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}
+.metric-grid article{padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 4px 16px rgba(3,23,42,.035)}
+.metric-grid small,.metric-grid b{display:block}
+.metric-grid small{color:var(--muted);font-size:10px}
+.metric-grid b{margin-top:8px;color:var(--deep);font-size:16px;font-weight:800}
+.reserve-note{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #f0d9d0;border-radius:15px;background:#fbefec;color:#8f4b3b}
+.reserve-note>span{font-size:22px}
+.reserve-note b,.reserve-note small{display:block}
+.reserve-note b{font-size:11px}
+.reserve-note small{margin-top:3px;color:#986c60;font-size:10px}
+.entry-form{display:grid;gap:13px;margin:13px 0 18px;padding:20px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+.entry-form h3{margin:0;color:var(--deep);font:600 20px 'Playfair Display',serif}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:6px;color:#657780;font-size:10px;font-weight:700}
+input,select{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fcfdfd;color:var(--ink);font-size:12px}
+input:focus,select:focus{outline:3px solid #e3533620;border-color:var(--coral)}
+input[type=file]{padding:9px;background:#fff}
+.primary-button{padding:13px 16px;border:0;border-radius:11px;background:var(--coral);color:#fff;font-size:11px;font-weight:800;transition:filter .2s,transform .2s}
+.primary-button:hover{filter:brightness(.95);transform:translateY(-1px)}
+.form-hint{color:var(--muted);font-size:10px;line-height:1.5}
+.transaction{padding:12px 15px}
+.tx-symbol{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:12px;background:#eaf2ee;color:#39776c}
+.tx-symbol.expense{background:#faece8;color:#b76650}
+.transaction .place-info b{font-size:11px}
+.transaction .amount{font-size:12px;font-weight:800;white-space:nowrap}
+.transaction .amount.expense{color:#b76650}
+.footnote{margin:16px 0 30px;color:var(--muted);font-size:10px;line-height:1.65}
+.reservation-card{align-items:flex-start;margin-bottom:10px}
+.reservation-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:13px;background:var(--soft-coral);color:var(--coral);font-size:18px}
+.reservation-card>div{flex:1;min-width:0}
+.reservation-card b,.reservation-card small{display:block}
+.reservation-card b{font-size:12px;font-weight:800}
+.reservation-card small,.reservation-card p{margin:5px 0;color:var(--muted);font-size:10px}
+.status{padding:6px 9px;border-radius:20px;font-size:9px;font-weight:800;white-space:nowrap}
 .status.done{background:#e8f0ed;color:#356451}
 .status.pending{background:#f8eee9;color:#a85b47}
-footer{padding:36px 0 28px}
-footer span{color:var(--coral)}
-.edit-plan-button{border-radius:9px}
-@media(max-width:650px){
-  .app-shell{padding:0 16px}
-  .topbar{height:68px}
-  .hero{min-height:218px;padding:25px 20px;border-radius:20px}
-  .hero h1{font-size:35px}
-  .hero p{font-size:10px;max-width:175px}
-  .countdown{width:108px;height:108px}
-  .tabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:4px;margin:18px 0 25px}
-  .tab{padding:11px 4px;font-size:10px}
-  .section-heading h2{font-size:25px}
-  .destination-grid{grid-template-columns:1fr;gap:10px}
-  .destination{min-height:118px;border-radius:15px}
-  .quick-grid{gap:9px}
-  .quick-card{border-radius:14px;padding:13px 10px}
-  .flight-strip{border-radius:14px;padding:14px}
-  .money-hero{padding:21px;border-radius:16px}
-  .money-hero strong{font-size:31px}
-  .metric-grid article{border-radius:13px}
-  .suggestion,.saved-item,.transaction,.reservation-card{border-radius:13px}
-}
-
-
-/* LUA · paleta oficial */
-:root{
-  --navy:#264453;
-  --deep:#03172a;
-  --aqua:#264453;
-  --sand:#ffffff;
-  --cream:#ffffff;
-  --coral:#e35336;
-  --ink:#03172a;
-  --muted:#667780;
-  --line:#e3e8eb;
-  --white:#ffffff;
-}
-body{background:#fff;color:#03172a}
-.brand{color:#03172a}
-.brand-mark{background:#03172a;color:#fff;font-size:27px}
-.hero{background:linear-gradient(115deg,#03172a 0%,#264453 100%)}
-.hero .eyebrow{color:#fff}
-.hero h1 em,.countdown strong{color:#e35336}
-.tab.active,.filter.active{background:#264453;border-color:#264453}
-.section-heading h2,.metric-grid b{color:#03172a}
-.money-hero{background:linear-gradient(115deg,#03172a,#264453)}
-.primary-button{background:#e35336}
-.quick-card>span,.flight-icon,.footer span{color:#e35336}
-.destination.d1{background:#264453}
-.destination.d2{background:#e35336}
-.destination.d3{background:#03172a}
-.reservation-icon,.place-dot,.add-button{background:#f7eeec;color:#e35336}
 .reservation-attachments{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
-.reservation-attachments a{display:inline-flex;align-items:center;gap:5px;border:1px solid #e3e8eb;border-radius:8px;padding:7px 9px;color:#264453;text-decoration:none;font-size:10px;font-weight:600;overflow-wrap:anywhere}
-.reservation-attachments a:hover{border-color:#e35336;color:#e35336}
-.form-hint{font-size:10px;color:#667780;line-height:1.5}
-input[type=file]{padding:9px;background:#fff}
-@media(max-width:650px){.reservation-attachments a{font-size:9px}}
-
-
-/* LUA · visual mais leve, acolhedor e fotográfico */
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
-:root{--font-ui:'Nunito',sans-serif}
-body,button,input,select,textarea{font-family:var(--font-ui)!important}
-body{font-size:14px}
-.brand b,.section-heading h2,.destination h3,.hero h1,.countdown strong,.money-hero strong,.entry-form h3{font-family:var(--font-ui)!important;font-weight:800}
-.hero{
- background-image:linear-gradient(90deg,rgba(3,23,42,.82) 0%,rgba(3,23,42,.46) 58%,rgba(3,23,42,.12) 100%),url('https://www.civitatis.com/blog/wp-content/uploads/2025/05/shutterstock_2570853073-1280x799.jpg');
- background-position:center 52%;background-size:cover;
-}
-.hero-sun{display:none}
-.hero h1{font-size:clamp(36px,5vw,50px);letter-spacing:-.035em}
-.hero p{font-weight:600}
-.destination{background-size:cover!important;background-position:center!important;isolation:isolate;min-height:185px}
-.destination:before{display:none}
-.destination:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(3,23,42,.86),rgba(3,23,42,.08) 85%)}
-.destination.d1{background-image:url('https://skylineplane.com.br/wp-content/uploads/2022/03/maceio-praia-de-Pajucara.jpg')}
-.destination.d2{background-image:url('https://beachsearcher.com/images/beaches/76202225/BR202225.jpg')}
-.destination.d3{background-image:url('https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--bf08d7fe-b7f8-4132-b29e-42c4f8b1d8e7/ncl-brazil-recife-cruise-boa-viagem-beach.jpg?preferwebp=true&quality=85')}
-.destination span,.destination h3,.destination p{z-index:1;text-shadow:0 1px 8px #03172a80}
-.destination h3{font-size:25px;letter-spacing:-.02em}
-.destination p{font-weight:600}
-.receive-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:9px 14px;background:#e35336;color:#fff;font:800 12px var(--font-ui);box-shadow:0 3px 9px #e3533628;cursor:pointer;white-space:nowrap;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
-.receive-button span{font-size:14px;line-height:1}
-.receive-button:hover{filter:brightness(.96);transform:translateY(-1px);box-shadow:0 5px 13px #e3533638}
-.receive-button:active{transform:scale(.97)}
-.planned-item{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.reservation-attachments a{display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;color:var(--navy);font-size:10px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.reservation-attachments a:hover{border-color:var(--coral);color:var(--coral)}
+.edit-plan-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-size:10px;font-weight:800;white-space:nowrap}
+.edit-plan-form{width:100%;display:grid;gap:10px}
+.edit-plan-form label{display:grid;gap:5px;color:var(--muted);font-size:10px}
+.edit-plan-form input{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:12px}
+.edit-plan-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.planned-item:has(.edit-plan-form){display:block}
 .planned-actions{display:flex;align-items:center;gap:7px;margin-left:auto}
 .planned-actions .delete-button{flex-shrink:0}
-.edit-plan-button{font:700 11px var(--font-ui)!important;border-radius:10px;padding:9px 12px}
-@media(max-width:650px){.hero{background-position:center;background-size:cover}.destination{min-height:142px}.planned-item{gap:9px}.planned-actions{width:100%;justify-content:flex-end}.receive-button{padding:9px 13px}}
+.receive-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border:0;border-radius:10px;background:var(--coral);color:#fff;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 3px 9px #e3533628}
+.receive-button span{font-size:14px}
+footer{padding:38px 0 28px;text-align:center;color:#89959b;font-size:10px}
+footer span{color:var(--coral)}
 
-
-/* LUA · correção definitiva dos fundos fotográficos */
-.hero{
-  background:
-    linear-gradient(90deg,rgba(3,23,42,.82) 0%,rgba(3,23,42,.48) 58%,rgba(3,23,42,.22) 100%),
-    url('https://www.civitatis.com/blog/wp-content/uploads/2025/05/shutterstock_2570853073-1280x799.jpg') center 52%/cover no-repeat !important;
+@media(max-width:760px){
+ .app-shell{padding:0 18px}
+ .topbar{height:70px}
+ .hero{min-height:245px;padding:27px 25px;border-radius:23px}
+ .hero h1{font-size:clamp(34px,7vw,43px)}
+ .hero p{max-width:230px;font-size:11px}
+ .countdown{width:125px;height:125px;flex-basis:125px}
+ .countdown strong{font-size:43px}
+ .tabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:18px 0 24px;padding:4px;top:auto;position:relative}
+ .tab{flex-direction:column;gap:3px;padding:8px 3px;font-size:9px}
+ .tab:before{font-size:17px}
+ .section-heading h2{font-size:26px}
+ .destination-grid{gap:10px}
+ .destination{min-height:155px;padding:16px;border-radius:16px}
+ .destination h3{font-size:21px}
+ .quick-grid{gap:9px}
+ .quick-card{grid-template-columns:32px 1fr;padding:13px 11px;min-height:75px}
+ .quick-card>span{width:27px;height:27px;font-size:16px}
+ .quick-card b{font-size:10px}
+ .quick-card small{font-size:9px}
+ .flight-strip{grid-template-columns:23px 1fr;gap:9px 10px;padding:14px}
+ .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .metric-grid b{font-size:15px}
+ .money-hero{padding:22px;border-radius:17px}
+ .money-hero strong{font-size:32px}
+ .suggestion,.saved-item,.transaction,.reservation-card{padding:12px;border-radius:14px}
 }
-.countdown{
-  background:
-    linear-gradient(rgba(8,35,43,.28),rgba(8,35,43,.48)),
-    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85') center/cover no-repeat !important;
+@media(max-width:520px){
+ .app-shell{padding:0 14px}
+ .hero{min-height:220px;padding:23px 18px;gap:8px}
+ .hero h1{font-size:34px}
+ .hero p{max-width:170px;font-size:10px}
+ .countdown{width:104px;height:104px;flex-basis:104px}
+ .countdown strong{font-size:36px}
+ .countdown span{font-size:8px}
+ .countdown small{font-size:8px}
+ .destination-grid{grid-template-columns:1fr}
+ .destination{min-height:132px}
+ .section-heading{align-items:flex-start}
+ .section-heading h2{font-size:24px}
+ .pill{font-size:9px;padding:6px 9px}
+ .quick-grid{grid-template-columns:1fr 1fr}
+ .quick-card{grid-template-columns:1fr;gap:6px;align-content:start}
+ .quick-card>span{grid-row:auto}
+ .form-row{grid-template-columns:1fr 1fr;gap:8px}
+ .place-actions{gap:5px}
+ .map-link{font-size:9px}
+ .add-button{width:29px;height:29px}
+ .reservation-card{gap:9px}
+ .status{font-size:8px;padding:5px 7px}
+ .planned-item{flex-wrap:wrap}
+ .planned-actions{width:100%;justify-content:flex-end;margin-left:0}
+ .reservation-attachments a{font-size:9px}
 }
-.destination.d1{
-  background-image:url('https://skylineplane.com.br/wp-content/uploads/2022/03/maceio-praia-de-Pajucara.jpg') !important;
-}
-.destination.d2{
-  background-image:url('https://beachsearcher.com/images/beaches/76202225/BR202225.jpg') !important;
-}
-.destination.d3{
-  background-image:url('https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--bf08d7fe-b7f8-4132-b29e-42c4f8b1d8e7/ncl-brazil-cruise-boa-voyage-beach.jpg?preferwebp=true&quality=85') !important;
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
