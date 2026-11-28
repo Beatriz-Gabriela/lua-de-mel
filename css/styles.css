@@ -195,3 +195,25 @@ body{font-size:14px}
 .planned-actions .delete-button{flex-shrink:0}
 .edit-plan-button{font:700 11px var(--font-ui)!important;border-radius:10px;padding:9px 12px}
 @media(max-width:650px){.hero{background-position:center;background-size:cover}.destination{min-height:142px}.planned-item{gap:9px}.planned-actions{width:100%;justify-content:flex-end}.receive-button{padding:9px 13px}}
+
+
+/* LUA · correção definitiva dos fundos fotográficos */
+.hero{
+  background:
+    linear-gradient(90deg,rgba(3,23,42,.82) 0%,rgba(3,23,42,.48) 58%,rgba(3,23,42,.22) 100%),
+    url('https://www.civitatis.com/blog/wp-content/uploads/2025/05/shutterstock_2570853073-1280x799.jpg') center 52%/cover no-repeat !important;
+}
+.countdown{
+  background:
+    linear-gradient(rgba(8,35,43,.28),rgba(8,35,43,.48)),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85') center/cover no-repeat !important;
+}
+.destination.d1{
+  background-image:url('https://skylineplane.com.br/wp-content/uploads/2022/03/maceio-praia-de-Pajucara.jpg') !important;
+}
+.destination.d2{
+  background-image:url('https://beachsearcher.com/images/beaches/76202225/BR202225.jpg') !important;
+}
+.destination.d3{
+  background-image:url('https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--bf08d7fe-b7f8-4132-b29e-42c4f8b1d8e7/ncl-brazil-cruise-boa-voyage-beach.jpg?preferwebp=true&quality=85') !important;
+}
