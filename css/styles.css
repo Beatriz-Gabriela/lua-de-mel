@@ -26,7 +26,7 @@ button{cursor:pointer}
 .hero h1{margin:13px 0 12px;font:600 clamp(38px,5vw,56px)/1.04 'Playfair Display',serif;letter-spacing:-.035em}
 .hero h1 em{color:#ff987e;font-style:normal}
 .hero p{max-width:360px;margin:0;color:#e1e8eb;font-size:14px}
-.countdown{width:168px;height:168px;flex:0 0 168px;border:1px solid #ffffff75;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(3,23,42,.45),rgba(3,23,42,.62)),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85') center/cover;box-shadow:0 12px 35px #03172a44}
+.countdown{width:168px;height:168px;flex:0 0 168px;border:1px solid #ffffff80;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.13);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);box-shadow:0 12px 35px #03172a44,inset 0 0 28px #ffffff18}
 .countdown strong{font:600 54px/1 'Playfair Display',serif;color:#ff987e}
 .countdown span{margin:6px 0 2px;font-size:10px;font-weight:800;letter-spacing:.2em}
 .countdown small{font-size:10px;color:#e1e8eb}
@@ -58,7 +58,7 @@ button{cursor:pointer}
 .destination span{font-size:9px;font-weight:800;letter-spacing:.13em;opacity:.9}
 .destination h3{margin:8px 0 3px;font:600 25px/1.1 'Playfair Display',serif}
 .destination p{margin:0;font-size:11px;font-weight:600;opacity:.92}
-.destination.d1{background-image:url('https://skylineplane.com.br/wp-content/uploads/2022/03/maceio-praia-de-Pajucara.jpg')!important}
+.destination.d1{background-image:url('https://hoteisabeiramar.com.br/wp-content/uploads/2023/03/paju%C3%A7ara.jpg')!important}
 .destination.d2{background-image:url('https://beachsearcher.com/images/beaches/76202225/BR202225.jpg')!important}
 .destination.d3{background-image:url('https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--bf08d7fe-b7f8-4132-b29e-42c4f8b1d8e7/ncl-brazil-cruise-boa-voyage-beach.jpg?preferwebp=true&quality=85')!important}
 
@@ -208,3 +208,14 @@ footer span{color:var(--coral)}
  .reservation-attachments a{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.reservation-edit-form{width:100%;display:grid;gap:11px}
+.reservation-edit-form label{display:grid;gap:6px;color:var(--muted);font-size:10px}
+.reservation-edit-form input,.reservation-edit-form select{width:100%;min-width:0}
+.reservation-edit-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.reservation-edit-head b{font-size:12px}
+.reservation-edit-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.reservation-edit-attachments{display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fbfcfc}
+.reservation-edit-attachment{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:var(--navy)}
+.reservation-edit-attachment button{border:0;background:transparent;color:#a56b5d;font-size:16px}
+.reservation-edit-form:has(.reservation-edit-head){min-width:0}
