@@ -28,7 +28,6 @@ const initial = {
  ],
  plannedExpenses:[],itinerary:[],reservations:[]
 };
-let state = load();
 const defaultReservations=[
  {id:'lua-default-flights',fixed:true,icon:'✈',name:'Passagens aéreas',place:'Manaus ⇄ Maceió',status:'Compradas',details:'Ida: 29/12/2026 às 16:35 · Volta: 09/01/2027 às 18:55',attachments:[]},
  {id:'lua-default-lodging',fixed:true,icon:'⌂',name:'Hospedagens',place:'Maceió · Porto de Galinhas · Recife',status:'Conferir',details:'Reservas realizadas · pagamento no destino. Incluam detalhes e valores de cada hospedagem.',attachments:[]},
@@ -44,6 +43,7 @@ function load(){
  }
  return data;
 }
+let state = load();
 function save(){localStorage.setItem(KEY,JSON.stringify(state));renderFinance();renderTransactions();renderPlannedIncomes();renderPlannedExpenses();renderItinerary();renderReservations()}
 function money(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
