@@ -65,9 +65,7 @@
       </section>
       <section class="panel" id="panel-reservations">
         <div class="section-heading"><div><span class="eyebrow">TUDO EM UM SÓ LUGAR</span><h2>Reservas e documentos</h2><p class="muted">Registrem hospedagens, passeios e comprovantes.</p></div></div>
-        <div class="reservation-card"><span class="reservation-icon">✈</span><div><b>Passagens aéreas</b><small>Compradas · Manaus ⇄ Maceió</small><p>Ida: 29/12/2026 às 16:35<br>Volta: 09/01/2027 às 18:55</p></div><span class="status done">Compradas</span></div>
-        <div class="reservation-card"><span class="reservation-icon">⌂</span><div><b>Hospedagens</b><small>Reservas realizadas · pagamento no destino</small><p>Incluam aqui os detalhes e valores de cada hospedagem.</p></div><span class="status pending">Conferir</span></div>
-        <div class="reservation-card"><span class="reservation-icon">☼</span><div><b>Passeios e experiências</b><small>Adicionem passeios já comprados ou planejados.</small><p>Os valores pagos antecipadamente também podem ser lançados no Financeiro.</p></div><span class="status pending">Organizar</span></div>
+        <div id="extraReservations" class="transaction-list"></div>
         <form id="reservationForm" class="entry-form">
           <h3>Adicionar reserva</h3><label>O que foi reservado?<input id="resName" placeholder="Ex.: passeio de jangada" required></label>
           <div class="form-row"><label>Destino<input id="resPlace" placeholder="Ex.: Maceió"></label><label>Status<select id="resStatus"><option>Confirmada</option><option>Pendente</option><option>Cancelada</option></select></label></div>
@@ -76,7 +74,7 @@
           <label>Anexar arquivos (opcional)<input id="resFiles" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xls,.xlsx"></label>
           <small class="form-hint">PDF, imagens e documentos · até 10 MB por arquivo. Os arquivos ficam salvos neste dispositivo.</small>
           <button class="primary-button" type="submit">+ Salvar reserva</button>
-        </form><div id="extraReservations" class="transaction-list"></div>
+        </form>
       </section>
     </main>
     <footer>Feito para guardar os planos de uma viagem especial <span>☾</span></footer>
