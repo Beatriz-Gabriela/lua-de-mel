@@ -233,3 +233,15 @@ footer span{color:var(--coral)}
  #extraReservations .reservation-item-actions{grid-column:2;justify-content:flex-start;width:auto;margin:2px 0 0}
  #extraReservations .reservation-edit-button{min-height:36px}
 }
+
+/* Cartões padrão de reservas também exibem a ação de edição. */
+#extraReservations .reservation-card.reservation-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:start;gap:12px}
+#extraReservations .reservation-card.reservation-item .place-info{min-width:0}
+#extraReservations .reservation-card.reservation-item .place-info p{line-height:1.5;overflow-wrap:anywhere}
+#extraReservations .reservation-card.reservation-item .reservation-item-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-shrink:0}
+#extraReservations .reservation-card.reservation-item .reservation-edit-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 12px;border:1px solid var(--terracotta,#e35336);border-radius:10px;background:#fff;color:var(--terracotta,#e35336);font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
+#extraReservations .reservation-card.reservation-item .reservation-edit-button span:first-child{font-size:17px;line-height:1}
+@media(max-width:560px){
+ #extraReservations .reservation-card.reservation-item{grid-template-columns:30px minmax(0,1fr);align-items:start}
+ #extraReservations .reservation-card.reservation-item .reservation-item-actions{grid-column:2;justify-content:flex-start;width:auto;margin:2px 0 0}
+}
