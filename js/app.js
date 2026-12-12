@@ -29,7 +29,21 @@ const initial = {
  plannedExpenses:[],itinerary:[],reservations:[]
 };
 let state = load();
-function load(){try{return {...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return structuredClone(initial)}}
+const defaultReservations=[
+ {id:'lua-default-flights',fixed:true,icon:'✈',name:'Passagens aéreas',place:'Manaus ⇄ Maceió',status:'Compradas',details:'Ida: 29/12/2026 às 16:35 · Volta: 09/01/2027 às 18:55',attachments:[]},
+ {id:'lua-default-lodging',fixed:true,icon:'⌂',name:'Hospedagens',place:'Maceió · Porto de Galinhas · Recife',status:'Conferir',details:'Reservas realizadas · pagamento no destino. Incluam detalhes e valores de cada hospedagem.',attachments:[]},
+ {id:'lua-default-tours',fixed:true,icon:'☼',name:'Passeios e experiências',place:'Destinos da viagem',status:'Organizar',details:'Adicionem passeios já comprados ou planejados. Valores pagos antecipadamente também podem ser lançados no Financeiro.',attachments:[]}
+];
+function load(){
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}
+ const data={...initial,...saved};
+ data.reservations=Array.isArray(saved.reservations)?saved.reservations:[];
+ for(const item of defaultReservations){
+  if(!data.reservations.some(r=>r.id===item.id))data.reservations.unshift(structuredClone(item));
+ }
+ return data;
+}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));renderFinance();renderTransactions();renderPlannedIncomes();renderPlannedExpenses();renderItinerary();renderReservations()}
 function money(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -89,13 +103,20 @@ document.getElementById('reservationForm').addEventListener('submit',async e=>{e
 function renderReservations(){
  const el=document.getElementById('extraReservations');
  const attachmentMarkup=(attachments=[])=>attachments.map(a=>a.kind==='link'?'<a href="'+escapeHtml(a.url)+'" target="_blank" rel="noopener">↗ '+escapeHtml(a.name)+'</a>':'<a href="#" data-file-open="'+escapeHtml(a.id)+'">↓ '+escapeHtml(a.name)+'</a>').join('');
- el.innerHTML=state.reservations.map(r=>{const attachments=attachmentMarkup(r.attachments||[]);return `<article class="transaction reservation-item" data-res-item="${r.id}"><span class="tx-symbol">⌂</span><div class="place-info"><b>${escapeHtml(r.name)}</b><small>${escapeHtml(r.place)} · ${escapeHtml(r.status)} · ${escapeHtml(r.details)}</small>${attachments?`<div class="reservation-attachments">${attachments}</div>`:''}</div><div class="reservation-item-actions"><button type="button" class="reservation-edit-button" data-res-edit="${r.id}" aria-label="Editar ${escapeHtml(r.name)}" title="Editar reserva"><span aria-hidden="true">✎</span><span>Editar</span></button><button type="button" class="delete-button" data-res-del="${r.id}" aria-label="Excluir reserva" title="Excluir reserva">×</button></div></article>`}).join('');
+ const statuses=['Confirmada','Pendente','Cancelada','Compradas','Conferir','Organizar'];
+ el.innerHTML=state.reservations.map(r=>{
+  const attachments=attachmentMarkup(r.attachments||[]);
+  const actions='<div class="reservation-item-actions"><button type="button" class="reservation-edit-button" data-res-edit="'+r.id+'" aria-label="Editar '+escapeHtml(r.name)+'" title="Editar reserva"><span aria-hidden="true">✎</span><span>Editar</span></button>'+(r.fixed?'':'<button type="button" class="delete-button" data-res-del="'+r.id+'" aria-label="Excluir reserva" title="Excluir reserva">×</button>')+'</div>';
+  if(r.fixed)return '<article class="reservation-card reservation-item" data-res-item="'+r.id+'"><span class="reservation-icon">'+escapeHtml(r.icon||'⌂')+'</span><div class="place-info"><b>'+escapeHtml(r.name)+'</b><small>'+escapeHtml(r.place)+' · '+escapeHtml(r.status)+'</small><p>'+escapeHtml(r.details||'')+'</p>'+(attachments?'<div class="reservation-attachments">'+attachments+'</div>':'')+'</div>'+actions+'</article>';
+  return '<article class="transaction reservation-item" data-res-item="'+r.id+'"><span class="tx-symbol">⌂</span><div class="place-info"><b>'+escapeHtml(r.name)+'</b><small>'+escapeHtml(r.place)+' · '+escapeHtml(r.status)+' · '+escapeHtml(r.details)+'</small>'+(attachments?'<div class="reservation-attachments">'+attachments+'</div>':'')+'</div>'+actions+'</article>';
+ }).join('');
  el.querySelectorAll('[data-file-open]').forEach(a=>a.addEventListener('click',async e=>{e.preventDefault();try{const blob=await readAttachment(a.dataset.fileOpen);if(!blob)throw new Error('Arquivo não encontrado neste dispositivo.');const url=URL.createObjectURL(blob);const opened=window.open(url,'_blank');if(!opened){const link=document.createElement('a');link.href=url;link.download='anexo';link.click()}setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(err){alert(err.message||'Não foi possível abrir o arquivo.')}}));
  el.querySelectorAll('[data-res-edit]').forEach(b=>b.addEventListener('click',()=>{
   const r=state.reservations.find(x=>x.id===b.dataset.resEdit);if(!r)return;
   const item=el.querySelector('[data-res-item="'+r.id+'"]');
-  const existing=(r.attachments||[]).map(a=>`<div class="reservation-edit-attachment"><span>${escapeHtml(a.name)}</span><button type="button" data-res-attachment-del="${a.id}" aria-label="Remover anexo">×</button></div>`).join('');
-  item.innerHTML=`<form class="reservation-edit-form"><div class="reservation-edit-head"><b>Editar reserva</b><span class="muted">Atualize os dados e anexos</span></div><label>Nome da reserva<input name="name" maxlength="100" value="${escapeHtml(r.name)}" required></label><div class="form-row"><label>Destino<input name="place" value="${escapeHtml(r.place||'')}" placeholder="Destino"></label><label>Status<select name="status">${['Confirmada','Pendente','Cancelada'].map(s=>'<option '+(r.status===s?'selected':'')+'>'+s+'</option>').join('')}</select></label></div><label>Detalhes / código<input name="details" value="${escapeHtml(r.details||'')}" placeholder="Localizador, horário ou observação"></label><div><label>Anexos atuais</label><div class="reservation-edit-attachments">${existing||'<small class="muted">Nenhum anexo adicionado.</small>'}</div></div><label>Adicionar arquivos<input name="files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xls,.xlsx"></label><label>Adicionar link (opcional)<input name="link" type="url" placeholder="https://..."></label><small class="form-hint">PDF, imagens e documentos · até 10 MB por arquivo. Os anexos existentes serão mantidos.</small><div class="reservation-edit-actions"><button class="edit-plan-button" type="button" data-res-cancel>Cancelar</button><button class="receive-button" type="submit">Salvar alterações</button></div></form>`;
+  const existing=(r.attachments||[]).map(a=>'<div class="reservation-edit-attachment"><span>'+escapeHtml(a.name)+'</span><button type="button" data-res-attachment-del="'+a.id+'" aria-label="Remover anexo">×</button></div>').join('');
+  const options=[...new Set([...statuses,r.status].filter(Boolean))].map(s=>'<option '+(r.status===s?'selected':'')+'>'+escapeHtml(s)+'</option>').join('');
+  item.innerHTML='<form class="reservation-edit-form"><div class="reservation-edit-head"><b>Editar reserva</b><span class="muted">Atualize os dados e anexos</span></div><label>Nome da reserva<input name="name" maxlength="100" value="'+escapeHtml(r.name)+'" required></label><div class="form-row"><label>Destino<input name="place" value="'+escapeHtml(r.place||'')+'" placeholder="Destino"></label><label>Status<select name="status">'+options+'</select></label></div><label>Detalhes / código<input name="details" value="'+escapeHtml(r.details||'')+'" placeholder="Localizador, horário ou observação"></label><div><label>Anexos atuais</label><div class="reservation-edit-attachments">'+(existing||'<small class="muted">Nenhum anexo adicionado.</small>')+'</div></div><label>Adicionar arquivos<input name="files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xls,.xlsx"></label><label>Adicionar link (opcional)<input name="link" type="url" placeholder="https://..."></label><small class="form-hint">PDF, imagens e documentos · até 10 MB por arquivo. Os anexos existentes serão mantidos.</small><div class="reservation-edit-actions"><button class="edit-plan-button" type="button" data-res-cancel>Cancelar</button><button class="receive-button" type="submit">Salvar alterações</button></div></form>';
   item.querySelectorAll('[data-res-attachment-del]').forEach(x=>x.addEventListener('click',async()=>{const id=x.dataset.resAttachmentDel;const a=(r.attachments||[]).find(y=>y.id===id);r.attachments=(r.attachments||[]).filter(y=>y.id!==id);if(a?.kind==='file')await removeAttachmentFile(id);save()}));
   item.querySelector('[data-res-cancel]').addEventListener('click',renderReservations);
   item.querySelector('form').addEventListener('submit',async e=>{
