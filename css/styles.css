@@ -258,3 +258,5 @@ footer span{color:var(--coral)}
 .cloud-message.error{background:#fbefec;color:#a44735!important}
 #cloudImportChoice{display:grid;gap:9px;padding-top:10px;border-top:1px solid #e5ebed}
 #cloudImportChoice small{color:#71818a;font-size:10px;line-height:1.5}
+
+#cloudImportChoice[hidden]{display:none}
