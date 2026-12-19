@@ -79,5 +79,22 @@
     </main>
     <footer>Feito para guardar os planos de uma viagem especial <span>☾</span></footer>
   </div>
+  <div class="cloud-gate" id="cloudGate">
+    <section class="cloud-panel">
+      <div class="cloud-mark">☾</div><span class="eyebrow">NOSSO ESPAÇO COMPARTILHADO</span>
+      <h2>Vamos conectar o Lua?</h2>
+      <p>Insira o código compartilhado para acessar o mesmo planejamento nos dois dispositivos.</p>
+      <label for="cloudCodeInput">Código de acesso</label>
+      <input id="cloudCodeInput" type="password" autocomplete="current-password" placeholder="Digite o código de vocês">
+      <button class="primary-button" id="cloudConnectBtn" type="button">Conectar</button>
+      <p id="cloudMessage" class="cloud-message" role="status">Digite o código compartilhado para conectar este dispositivo.</p>
+      <div id="cloudImportChoice" hidden>
+        <p>Ainda não há dados na nuvem. O que deseja fazer?</p>
+        <button class="primary-button" id="cloudImportBtn" type="button">Importar meu planejamento atual</button>
+        <button class="edit-plan-button" id="cloudStartEmptyBtn" type="button">Começar sem importar</button>
+        <small>Seus dados locais serão preservados mesmo após a importação.</small>
+      </div>
+    </section>
+  </div>
   <script src="./js/app.js"></script>
 </body></html>
