@@ -195,6 +195,7 @@ async function connectCloud(code){
  const result=await cloudRequest('/state');
  localStorage.setItem(LUA_CODE_KEY,cloudCode);
  if(result.payload){
+  const localBackup=localStorage.getItem(KEY);if(localBackup&&!localStorage.getItem('lua-de-mel-local-backup-before-cloud'))localStorage.setItem('lua-de-mel-local-backup-before-cloud',localBackup);
   state={...initial,...result.payload};
   if(!Array.isArray(state.reservations))state.reservations=[];
   for(const item of defaultReservations)if(!state.reservations.some(r=>r.id===item.id))state.reservations.unshift(structuredClone(item));
