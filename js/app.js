@@ -44,7 +44,7 @@ function load(){
  return data;
 }
 let state = load();
-function save(){localStorage.setItem(KEY,JSON.stringify(state));renderFinance();renderTransactions();renderPlannedIncomes();renderPlannedExpenses();renderItinerary();renderReservations()}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderFinance();renderTransactions();renderPlannedIncomes();renderPlannedExpenses();renderItinerary();renderReservations();scheduleCloudSave()}
 function money(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function localDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
@@ -134,3 +134,114 @@ function renderReservations(){
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const btn=document.getElementById('installBtn');btn.hidden=false;btn.addEventListener('click',async()=>{deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;btn.hidden=true},{once:true})});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 renderCountdown();renderFinance();renderTransactions();renderPlannedIncomes();renderPlannedExpenses();renderSuggestions();renderItinerary();renderReservations();
+
+// Sincronização compartilhada do LUA
+const LUA_API='https://txcfnqxzcnlojlcwjrjt.supabase.co/functions/v1/lua-api';
+const LUA_PUBLIC_KEY='sb_publishable_HMuJQlZo3QvYwp9weg4aoA_GuZJl1H0';
+const LUA_CODE_KEY='lua-shared-code-v1';
+let cloudCode=localStorage.getItem(LUA_CODE_KEY)||'';
+let cloudReady=false,cloudUpdatedAt=null,cloudTimer=null,cloudBusy=false,cloudPending=false;
+const cloudStatus=document.getElementById('cloudStatus');
+const cloudGate=document.getElementById('cloudGate');
+const cloudMessage=document.getElementById('cloudMessage');
+function setCloudMessage(message,isError=false){if(cloudMessage){cloudMessage.textContent=message;cloudMessage.classList.toggle('error',isError)}if(cloudStatus)cloudStatus.textContent=message}
+async function cloudRequest(path,options={}){
+ const headers={apikey:LUA_PUBLIC_KEY,'x-lua-code':cloudCode,...(options.headers||{})};
+ if(options.body && !(options.body instanceof ArrayBuffer))headers['Content-Type']='application/json';
+ const response=await fetch(LUA_API+path,{...options,headers});
+ let data={};try{data=await response.json()}catch{}
+ if(!response.ok)throw new Error(data.error||'Falha na comunicação com a nuvem ('+response.status+').');
+ return data;
+}
+function showCloudGate(message='Digite o código compartilhado para conectar este dispositivo.'){
+ cloudReady=false;cloudGate.hidden=false;
+ const input=document.getElementById('cloudCodeInput');if(input&&cloudCode)input.value=cloudCode;
+ setCloudMessage(message);
+}
+function hideCloudGate(){cloudGate.hidden=true}
+function scheduleCloudSave(){
+ if(!cloudReady)return;
+ cloudPending=true;clearTimeout(cloudTimer);
+ cloudTimer=setTimeout(pushCloudState,1200);
+}
+async function uploadLocalAttachments(){
+ const ids=new Set();
+ for(const reservation of state.reservations||[])for(const a of reservation.attachments||[])if(a.kind==='file')ids.add(a.id);
+ for(const id of ids){
+  const blob=await readAttachment(id);
+  if(blob)await cloudRequest('/attachments/'+encodeURIComponent(id),{method:'POST',headers:{'Content-Type':blob.type||'application/octet-stream'},body:await blob.arrayBuffer()});
+ }
+}
+async function pushCloudState(){
+ if(!cloudReady||cloudBusy||!cloudPending)return;
+ cloudBusy=true;cloudPending=false;
+ try{
+  await uploadLocalAttachments();
+  const result=await cloudRequest('/state',{method:'PUT',body:JSON.stringify({payload:state,expectedUpdatedAt:cloudUpdatedAt})});
+  cloudUpdatedAt=result.updatedAt;localStorage.setItem(KEY,JSON.stringify(state));
+  setCloudMessage('Sincronizado · seus dados estão salvos na nuvem.');
+ }catch(error){
+  if(error.message.includes('alterados em outro dispositivo')||error.message.includes('outro dispositivo')){
+   cloudPending=false;setCloudMessage('Há alterações mais recentes no outro dispositivo. Atualize a página para carregar a versão compartilhada antes de editar.',true);
+  }else{cloudPending=true;setCloudMessage('Não foi possível sincronizar. Seus dados continuam salvos neste dispositivo. '+error.message,true)}
+ }finally{cloudBusy=false;if(cloudPending)clearTimeout(cloudTimer),cloudTimer=setTimeout(pushCloudState,5000)}
+}
+function renderAllState(){
+ localStorage.setItem(KEY,JSON.stringify(state));
+ renderFinance();renderTransactions();renderPlannedIncomes();renderPlannedExpenses();renderSuggestions();renderItinerary();renderReservations();
+}
+async function connectCloud(code){
+ cloudCode=code.trim();if(cloudCode.length<8)throw new Error('Use um código com pelo menos 8 caracteres.');
+ const result=await cloudRequest('/state');
+ localStorage.setItem(LUA_CODE_KEY,cloudCode);
+ if(result.payload){
+  state={...initial,...result.payload};
+  if(!Array.isArray(state.reservations))state.reservations=[];
+  for(const item of defaultReservations)if(!state.reservations.some(r=>r.id===item.id))state.reservations.unshift(structuredClone(item));
+  cloudUpdatedAt=result.updatedAt;renderAllState();cloudReady=true;hideCloudGate();
+  setCloudMessage('Conectado e sincronizado com a nuvem.');
+ }else{
+  document.getElementById('cloudImportChoice').hidden=false;
+  setCloudMessage('Conexão validada. A nuvem ainda está vazia. Escolha importar os dados deste dispositivo ou começar sem importar.');
+ }
+}
+document.getElementById('cloudConnectBtn').addEventListener('click',async()=>{
+ const btn=document.getElementById('cloudConnectBtn');btn.disabled=true;
+ try{await connectCloud(document.getElementById('cloudCodeInput').value)}catch(e){setCloudMessage(e.message,true)}
+ finally{btn.disabled=false}
+});
+document.getElementById('cloudImportBtn').addEventListener('click',async()=>{
+ const btn=document.getElementById('cloudImportBtn');btn.disabled=true;
+ try{
+  await uploadLocalAttachments();
+  const result=await cloudRequest('/state',{method:'PUT',body:JSON.stringify({payload:state,expectedUpdatedAt:null})});
+  cloudUpdatedAt=result.updatedAt;localStorage.setItem(KEY,JSON.stringify(state));cloudReady=true;hideCloudGate();
+  setCloudMessage('Planejamento deste dispositivo importado e sincronizado com sucesso.');
+ }catch(e){setCloudMessage(e.message,true)}
+ finally{btn.disabled=false}
+});
+document.getElementById('cloudStartEmptyBtn').addEventListener('click',async()=>{
+ state={...initial,reservations:defaultReservations.map(x=>structuredClone(x))};
+ try{
+  const result=await cloudRequest('/state',{method:'PUT',body:JSON.stringify({payload:state,expectedUpdatedAt:null})});
+  cloudUpdatedAt=result.updatedAt;cloudReady=true;renderAllState();hideCloudGate();setCloudMessage('Espaço compartilhado criado.'); 
+ }catch(e){setCloudMessage(e.message,true)}
+});
+async function refreshCloudState(){
+ if(!cloudReady||cloudBusy||cloudPending)return;
+ try{
+  const result=await cloudRequest('/state');
+  if(result.updatedAt&&result.updatedAt!==cloudUpdatedAt&&result.payload){
+   state={...initial,...result.payload};cloudUpdatedAt=result.updatedAt;renderAllState();
+   setCloudMessage('Atualizado com alterações do outro dispositivo.');
+  }
+ }catch(e){setCloudMessage('Falha ao atualizar: '+e.message,true)}
+}
+setInterval(refreshCloudState,12000);
+window.addEventListener('focus',refreshCloudState);
+async function openCloudAttachment(id){
+ const result=await cloudRequest('/attachments/'+encodeURIComponent(id));
+ window.open(result.url,'_blank','noopener');
+}
+
+if(cloudCode)connectCloud(cloudCode).catch(e=>showCloudGate(e.message));else showCloudGate();
