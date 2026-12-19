@@ -245,3 +245,16 @@ footer span{color:var(--coral)}
  #extraReservations .reservation-card.reservation-item{grid-template-columns:30px minmax(0,1fr);align-items:start}
  #extraReservations .reservation-card.reservation-item .reservation-item-actions{grid-column:2;justify-content:flex-start;width:auto;margin:2px 0 0}
 }
+
+.cloud-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(3,23,42,.78);backdrop-filter:blur(8px)}
+.cloud-gate[hidden]{display:none}
+.cloud-panel{width:min(100%,420px);display:grid;gap:13px;padding:30px;border:1px solid #ffffff50;border-radius:22px;background:#fff;box-shadow:0 24px 80px #03172a55}
+.cloud-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#fbefec;color:#e35336;font-size:24px}
+.cloud-panel h2{margin:0;color:#03172a;font:600 28px 'Playfair Display',serif}
+.cloud-panel p{margin:0;color:#71818a;font-size:12px;line-height:1.55}
+.cloud-panel label{color:#657780;font-size:11px;font-weight:700}
+.cloud-panel .primary-button{width:100%;min-height:42px}
+.cloud-message{padding:10px 12px;border-radius:10px;background:#eef4f2;color:#356451!important}
+.cloud-message.error{background:#fbefec;color:#a44735!important}
+#cloudImportChoice{display:grid;gap:9px;padding-top:10px;border-top:1px solid #e5ebed}
+#cloudImportChoice small{color:#71818a;font-size:10px;line-height:1.5}
