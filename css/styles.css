@@ -268,3 +268,33 @@ footer span{color:var(--coral)}
 #cloudConnectBtn.is-loading::before{content:"";width:15px;height:15px;flex:0 0 15px;border:2px solid #ffffff70;border-top-color:#fff;border-radius:50%;animation:cloud-spin .75s linear infinite}
 @keyframes cloud-spin{to{transform:rotate(360deg)}}
 #cloudCodeInput:disabled{opacity:.7}
+
+
+/* Ao editar uma reserva, o formulário deve ocupar toda a largura do cartão. */
+#extraReservations .reservation-item:has(.reservation-edit-form){
+  display:block;
+  width:100%;
+  min-width:0;
+}
+#extraReservations .reservation-item .reservation-edit-form{
+  width:100%;
+  min-width:0;
+}
+#extraReservations .reservation-item .reservation-edit-form .form-row{
+  width:100%;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#extraReservations .reservation-item .reservation-edit-form input,
+#extraReservations .reservation-item .reservation-edit-form select{
+  width:100%;
+  min-width:0;
+}
+@media(max-width:520px){
+  #extraReservations .reservation-item .reservation-edit-form .form-row{
+    grid-template-columns:minmax(0,1fr);
+  }
+  #extraReservations .reservation-item .reservation-edit-head{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
