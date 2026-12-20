@@ -110,7 +110,24 @@ function renderReservations(){
   if(r.fixed)return '<article class="reservation-card reservation-item" data-res-item="'+r.id+'"><span class="reservation-icon">'+escapeHtml(r.icon||'⌂')+'</span><div class="place-info"><b>'+escapeHtml(r.name)+'</b><small>'+escapeHtml(r.place)+' · '+escapeHtml(r.status)+'</small><p>'+escapeHtml(r.details||'')+'</p>'+(attachments?'<div class="reservation-attachments">'+attachments+'</div>':'')+'</div>'+actions+'</article>';
   return '<article class="transaction reservation-item" data-res-item="'+r.id+'"><span class="tx-symbol">⌂</span><div class="place-info"><b>'+escapeHtml(r.name)+'</b><small>'+escapeHtml(r.place)+' · '+escapeHtml(r.status)+' · '+escapeHtml(r.details)+'</small>'+(attachments?'<div class="reservation-attachments">'+attachments+'</div>':'')+'</div>'+actions+'</article>';
  }).join('');
- el.querySelectorAll('[data-file-open]').forEach(a=>a.addEventListener('click',async e=>{e.preventDefault();try{const blob=await readAttachment(a.dataset.fileOpen);if(blob){const url=URL.createObjectURL(blob);const opened=window.open(url,'_blank');if(!opened){const link=document.createElement('a');link.href=url;link.download='anexo';link.click()}setTimeout(()=>URL.revokeObjectURL(url),60000)}else{await openCloudAttachment(a.dataset.fileOpen)}}catch(err){alert(err.message||'Não foi possível abrir o arquivo.')}}));
+ el.querySelectorAll('[data-file-open]').forEach(a=>a.addEventListener('click',async e=>{
+  e.preventDefault();
+  const preview=window.open('about:blank','_blank');
+  try{
+   const blob=await readAttachment(a.dataset.fileOpen);
+   if(blob){
+    const url=URL.createObjectURL(blob);
+    if(preview&&!preview.closed)preview.location.href=url;
+    else{const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.click()}
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+   }else{
+    await openCloudAttachment(a.dataset.fileOpen,preview);
+   }
+  }catch(err){
+   if(preview&&!preview.closed)preview.close();
+   alert(err.message||'Não foi possível abrir o arquivo.');
+  }
+ }));
  el.querySelectorAll('[data-res-edit]').forEach(b=>b.addEventListener('click',()=>{
   const r=state.reservations.find(x=>x.id===b.dataset.resEdit);if(!r)return;
   const item=el.querySelector('[data-res-item="'+r.id+'"]');
@@ -284,9 +301,17 @@ async function refreshCloudState(){
 }
 setInterval(refreshCloudState,12000);
 window.addEventListener('focus',refreshCloudState);
-async function openCloudAttachment(id){
+async function openCloudAttachment(id,preview){
  const result=await cloudRequest('/attachments/'+encodeURIComponent(id));
- window.open(result.url,'_blank','noopener');
+ if(preview&&!preview.closed){
+  preview.location.replace(result.url);
+ }else{
+  const link=document.createElement('a');
+  link.href=result.url;
+  link.target='_blank';
+  link.rel='noopener';
+  link.click();
+ }
 }
 
 if(cloudCode)connectCloud(cloudCode).catch(e=>showCloudGate(e.message));else showCloudGate();
