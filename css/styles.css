@@ -260,3 +260,11 @@ footer span{color:var(--coral)}
 #cloudImportChoice small{color:#71818a;font-size:10px;line-height:1.5}
 
 #cloudImportChoice[hidden]{display:none}
+
+
+/* Feedback imediato ao conectar em dispositivos móveis e desktop. */
+#cloudConnectBtn{display:flex;align-items:center;justify-content:center;gap:10px}
+#cloudConnectBtn:disabled{opacity:.82;cursor:wait;transform:none}
+#cloudConnectBtn.is-loading::before{content:"";width:15px;height:15px;flex:0 0 15px;border:2px solid #ffffff70;border-top-color:#fff;border-radius:50%;animation:cloud-spin .75s linear infinite}
+@keyframes cloud-spin{to{transform:rotate(360deg)}}
+#cloudCodeInput:disabled{opacity:.7}
