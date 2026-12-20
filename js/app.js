@@ -132,7 +132,27 @@ function renderReservations(){
  el.querySelectorAll('[data-res-del]').forEach(b=>b.addEventListener('click',()=>{state.reservations=state.reservations.filter(r=>r.id!==b.dataset.resDel);save()}));
 }
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const btn=document.getElementById('installBtn');btn.hidden=false;btn.addEventListener('click',async()=>{deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;btn.hidden=true},{once:true})});
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshing = false;
+
+    if (hadController) {
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+    }
+
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js');
+      await registration.update().catch(() => {});
+    } catch (error) {
+      console.warn('Não foi possível atualizar o aplicativo:', error);
+    }
+  });
+}
 renderCountdown();renderFinance();renderTransactions();renderPlannedIncomes();renderPlannedExpenses();renderSuggestions();renderItinerary();renderReservations();
 
 // Sincronização compartilhada do LUA
