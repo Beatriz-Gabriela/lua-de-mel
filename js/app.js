@@ -207,9 +207,32 @@ async function connectCloud(code){
  }
 }
 document.getElementById('cloudConnectBtn').addEventListener('click',async()=>{
- const btn=document.getElementById('cloudConnectBtn');btn.disabled=true;
- try{await connectCloud(document.getElementById('cloudCodeInput').value)}catch(e){setCloudMessage(e.message,true)}
- finally{btn.disabled=false}
+ const btn=document.getElementById('cloudConnectBtn');
+ const input=document.getElementById('cloudCodeInput');
+ const originalText=btn.textContent;
+ btn.disabled=true;
+ btn.classList.add('is-loading');
+ btn.setAttribute('aria-busy','true');
+ btn.textContent='Conectando...';
+ input.disabled=true;
+ setCloudMessage('Verificando o código e carregando o planejamento. Aguarde...');
+ try{
+  await connectCloud(input.value);
+ }catch(e){
+  setCloudMessage(e.message==='Código de acesso inválido.'?'Código não confere. Confira se digitou exatamente como foi cadastrado, respeitando letras maiúsculas e minúsculas.':e.message,true);
+ }finally{
+  btn.disabled=false;
+  btn.classList.remove('is-loading');
+  btn.removeAttribute('aria-busy');
+  btn.textContent=originalText;
+  input.disabled=false;
+ }
+});
+document.getElementById('cloudCodeInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!document.getElementById('cloudConnectBtn').disabled){
+  e.preventDefault();
+  document.getElementById('cloudConnectBtn').click();
+ }
 });
 document.getElementById('cloudImportBtn').addEventListener('click',async()=>{
  const btn=document.getElementById('cloudImportBtn');btn.disabled=true;
