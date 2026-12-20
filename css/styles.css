@@ -298,3 +298,32 @@ footer span{color:var(--coral)}
     flex-direction:column;
   }
 }
+
+
+/* Layout explícito do editor: compatível com Safari móvel sem depender de :has(). */
+#extraReservations .reservation-item.is-editing{
+  display:block!important;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+#extraReservations .reservation-item.is-editing .reservation-edit-form{
+  display:grid;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+#extraReservations .reservation-item.is-editing .reservation-edit-form > *,
+#extraReservations .reservation-item.is-editing .reservation-edit-form label{
+  min-width:0;
+}
+#extraReservations .reservation-item.is-editing .reservation-edit-form input,
+#extraReservations .reservation-item.is-editing .reservation-edit-form select{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
