@@ -1,4 +1,4 @@
-const CACHE = 'lua-cache-v21';
+const CACHE = 'lua-cache-v22';
 const ASSETS = [
   './',
   './index.html',
