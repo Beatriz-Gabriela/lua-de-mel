@@ -70,7 +70,7 @@
           <h3>Adicionar reserva</h3><label>O que foi reservado?<input id="resName" placeholder="Ex.: passeio de jangada" required></label>
           <div class="form-row"><label>Destino<input id="resPlace" placeholder="Ex.: Maceió"></label><label>Status<select id="resStatus"><option>Confirmada</option><option>Pendente</option><option>Cancelada</option></select></label></div>
           <label>Detalhes / código<input id="resDetails" placeholder="Localizador, horário ou observação"></label>
-          <label>Link da reserva ou documento (opcional)<input id="resLink" type="url" placeholder="https://..."></label>
+          <div class="form-row"><label>Nome do link<input id="resLinkName" maxlength="100" placeholder="Ex.: Localização do hotel"></label><label>Link (opcional)<input id="resLink" type="url" placeholder="https://..."></label></div>
           <label>Anexar arquivos (opcional)<input id="resFiles" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xls,.xlsx"></label>
           <small class="form-hint">PDF, imagens e documentos · até 10 MB por arquivo. Os arquivos ficam salvos neste dispositivo.</small>
           <button class="primary-button" type="submit">+ Salvar reserva</button>
